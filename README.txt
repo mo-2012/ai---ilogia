@@ -1,6 +1,9 @@
 مساعد ilogia الدراسي — Supabase + Gemini
 =========================================
-1) أضف مفتاح Gemini إلى Edge Function Secrets في مشروع Supabase المضبوط في
+0) (مجاني) أنشئ مفتاح Groq من console.groq.com/keys وأضفه في Supabase
+   (Edge Functions → Secrets) باسم GROQ_API_KEY. الدالة تستخدم Groq أولًا
+   (llama-3.3-70b-versatile) ثم Gemini كبديل إن وُجد مفتاحه.
+1) (اختياري) أضف مفتاح Gemini إلى Edge Function Secrets في مشروع Supabase المضبوط في
    config.js. الاسم المفضّل GEMINI_API_KEY، ويُقبل أيضًا الاسم الحالي gemini api.
 2) الدالة تتحقق من جلسة Supabase بنفسها؛ لذلك لا تحذف التحقق اليدوي داخل الكود.
    إعداد verify_jwt=false يسمح بمرور طلب OPTIONS الخاص بـ CORS إلى الدالة.
